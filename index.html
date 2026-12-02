@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE plain academic homepage, in the manner of jonbarron.info and mklissa.github.io
-   IDEA one quiet column: who I am, the question I work on, papers, notes
+   IDEA one quiet column: who I am, the question I work on, papers
    PICTURE the portrait; a small schematic beside each paper
    COLOUR white, near-black text, classic blue links with an orange hover; same at night
    TYPE Lato throughout
@@ -63,7 +63,7 @@ li{margin:0 0 9px}
 <h1>Zongyue Li</h1>
 <p>I'm a fourth-year Ph.D. candidate in computer science at <a href="https://www.lmu.de/en/">LMU Munich</a>, supervised by <a href="https://www.ifi.lmu.de/dbs/en/persons/contact-page/matthias-schubert-277eb480.html">Prof. Matthias Schubert</a>. I expect to graduate in December 2027.</p>
 <p><b>Can agents be pretrained once, without rewards, and then solve new tasks with little or no supervision?</b></p>
-<p>My work approaches this through <a href="#publications">behavior foundation models</a> built on forward–backward successor measures, and <a href="#publications">world models</a> that learn control from pixels on top of pretrained visual representations. I build and debug most experiments together with <a href="https://github.com/anthropics/claude-code">Claude Code</a> and <a href="https://github.com/openai/codex">Codex</a>; the <a href="#notes">research notes</a> below collect what those sessions taught me.</p>
+<p>My work approaches this through <a href="#publications">behavior foundation models</a> built on forward–backward successor measures, and <a href="#publications">world models</a> that learn control from pixels on top of pretrained visual representations. I build and debug most experiments together with <a href="https://github.com/anthropics/claude-code">Claude Code</a> and <a href="https://github.com/openai/codex">Codex</a>.</p>
 <p>I am looking for research internships for summer 2027.</p>
 <p class="links"><a href="mailto:zongyue.li@outlook.com" title="zongyue.li@outlook.com">Email</a> <span class="sep">|</span> <a href="cv.pdf">CV</a> <span class="sep">|</span> <a href="https://scholar.google.com/citations?user=3_6s1VoAAAAJ&amp;hl=en">Google Scholar</a> <span class="sep">|</span> <a href="https://github.com/LiZongyue">GitHub</a> <span class="sep">|</span> <a href="https://x.com/JohnnyL95381583">X</a></p>
 </div>
@@ -145,22 +145,6 @@ li{margin:0 0 9px}
 <p><a href="https://doi.org/10.1007/978-3-031-43418-1_33">paper</a> <span class="sep">|</span> <a href="https://arxiv.org/abs/2304.00613">arXiv</a> <span class="sep">|</span> <a href="https://github.com/ZifengDing/FITCARL">code</a></p>
 <p class="desc">FITCARL: an RL agent searches the temporal knowledge graph for links of newly emerged entities, using the confidence of each candidate action to cope with few-shot data.</p>
 </div></div>
-
-<h2 id="notes">Research Notes</h2>
-<p class="note-lede">Short findings from my experiments, most of them worked out together with coding agents.</p>
-<div class="note"><p><b>Doing research with coding agents: what actually helped.</b> <span class="when">Aug–Nov 2026</span></p>
-<ul>
-<li>Spec before code: tight scope, explicit tensor shapes written as einsum, a list of things the agent must not touch, and a checklist of deliverables. Read-only reconnaissance first, edits second.</li>
-<li>Before delegating a diagnostic, write down the sentence it will produce and the decision it will change. If neither exists, don't run it.</li>
-<li>Agents quoting agents is not evidence. A number that has travelled between documents gets re-derived before it goes into a paper.</li>
-<li>Use a second agent as an auditor. An independent review made the first analysis withdraw several overstated causal claims, and the corrected version was the one worth keeping.</li>
-</ul></div>
-<div class="note"><p><b>Video encoders beat image encoders for offline successor measures.</b> <span class="when">Nov 2026</span><br>Trained offline, a forward–backward agent on frozen DINOv2 CLS features did poorly, while the same objective with a CNN trained from scratch was fine. Swapping in pretrained video encoders helped markedly. A plausible reading: temporal pretraining supplies what single-image features lack for control, namely how the scene is moving.</p></div>
-<div class="note"><p><b>On OGBench manipulation, the policy class decides.</b> <span class="when">Oct 2026</span><br>Reproducing forward–backward agents on OGBench, a plain actor reached zero success on the cube, puzzle and scene tasks under every hyperparameter setting in the codebase, while a flow-based behavior-cloning policy matched the published numbers. Before blaming the representation objective, check the policy parameterization.</p></div>
-<div class="note"><p><b>Task inference in FB does not need orthonormal features.</b> <span class="when">Aug 2026</span><br>For a reward <i>r</i>, the forward–backward value is <span class="math">Q<sub>r</sub> = F<sup>⊤</sup> E<sub>ρ</sub>[r B]</span>. That identity holds on its own; it does not require <span class="math">E[BB<sup>⊤</sup>] = I</span>. The orthonormality loss only removes the gauge freedom <span class="math">(F, B) → (AF, A<sup>−⊤</sup>B)</span> and keeps B from collapsing. Least-squares task inference answers a different question, reward regression, and it did worse in a single-checkpoint check. Derive before you fix an inference rule.</p></div>
-<div class="note"><p><b>A privileged-state leak hiding in the goal space.</b> <span class="when">Aug 2026</span><br>Codebases written for state-based control often let the backward network read a low-dimensional goal space, such as the agent's speed. Once observations are pixels, that same interface quietly hands the model simulator state at test time. Feeding the backward network such features instead of pixels changed scores several-fold in my runs. A from-pixels claim should keep both networks on pixels, and say so.</p></div>
-<div class="note"><p><b>Some tasks expose a blind spot that others never test.</b> <span class="when">Aug 2026</span><br>With pixel-only forward–backward agents on DeepMind Control, Cheetah's forward tasks were learnable, but run-backward and walk-backward collapsed to near-zero reward. One likely cause: frozen per-frame features say little about which way the body is moving. Only Cheetah's task set needs the sign of the velocity, so Walker and Quadruped tasks would never expose the problem. Direction of motion is a known weak spot of many video embeddings too (<a href="https://arxiv.org/abs/2509.08502">Bagad and Zisserman, 2025</a>).</p></div>
-<div class="note"><p><b>Read checkpoints, not the noisy eval stream.</b> <span class="when">Aug 2026</span><br>The online evaluation curve suggested a plateau followed by a sudden cliff. Re-evaluating saved checkpoints told a different story: an early peak, then a smooth decline that the noise band had hidden. The shape matters for diagnosis. A capacity limit plateaus; an instability peaks and decays. The cheap step decided which expensive experiments were worth running.</p></div>
 
 <h2>Education</h2>
 <div class="edu">
