@@ -74,10 +74,15 @@ li{margin:0 0 10px}
 .venue{font-style:italic}
 .desc{color:var(--ink2);margin-top:6px}
 .legend{color:var(--ink2);margin:-4px 0 4px}
-.edu p{margin:0 0 14px}
+.edu-row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;align-items:center;padding:8px 0}
+.edu-logo{display:flex;justify-content:center;align-items:center}
+.edu-logo img{display:block;max-width:100%;height:auto}
+.edu-row p{margin:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .edu-logo img.ink{filter:invert(1)}}
+:root[data-theme=dark] .edu-logo img.ink{filter:invert(1)}
 .yrs{float:right;color:var(--ink2);margin-left:12px}
 .credit{margin-top:48px;font-size:13px;color:var(--mute);text-align:right}
-@media(max-width:640px){.page{padding:16px 16px 36px}.top{grid-template-columns:minmax(0,1fr);gap:20px}.photo{order:-1;max-width:220px;margin:0 auto}.pub{grid-template-columns:minmax(0,1fr);gap:14px}.pub .side{max-width:270px}.yrs{float:none;display:block;margin-left:0}}
+@media(max-width:640px){.page{padding:16px 16px 36px}.top{grid-template-columns:minmax(0,1fr);gap:20px}.photo{order:-1;max-width:220px;margin:0 auto}.pub{grid-template-columns:minmax(0,1fr);gap:14px}.pub .side{max-width:270px}.yrs{float:none;display:block;margin-left:0}.edu-row{grid-template-columns:60px minmax(0,1fr);gap:14px}.yrs+br{display:none}}
 </style>
 </head>
 <body>
@@ -86,7 +91,7 @@ li{margin:0 0 10px}
 <div class="top">
 <div class="bio">
 <h1>Zongyue Li</h1>
-<p>I'm a fourth-year Ph.D. candidate in computer science at <a href="https://www.lmu.de/en/">LMU Munich</a>, supervised by <a href="https://www.ifi.lmu.de/dbs/en/persons/contact-page/matthias-schubert-277eb480.html">Prof. Matthias Schubert</a>. I am particularly interested in behavioral foundation models.</p>
+<p>I'm a fourth-year Ph.D. candidate in computer science at <a href="https://www.lmu.de/en/">LMU Munich</a>, supervised by <a href="https://www.ifi.lmu.de/dbs/en/persons/contact-page/matthias-schubert-277eb480.html">Prof. Matthias Schubert</a>. I am particularly interested in behavioral foundation models and world models.</p>
 <p><b>How can agents solve more complex tasks without rewards to guide them?</b></p>
 <p>My work approaches this through <a href="#publications">behavioral foundation models</a> built on forward–backward successor measures, and <a href="#publications">world models</a> that learn control from pixels on top of pretrained visual representations.</p>
 <p>I'm happy to connect and discuss potential collaborations.</p>
@@ -173,8 +178,10 @@ li{margin:0 0 10px}
 
 <h2>Education</h2>
 <div class="edu">
-<p><b>LMU Munich</b><span class="yrs">2023 – 2027 (expected)</span><br>Ph.D. in Computer Science<br>Supervisor: <a href="https://www.ifi.lmu.de/dbs/en/persons/contact-page/matthias-schubert-277eb480.html">Prof. Matthias Schubert</a></p>
-<p><b>Technical University of Munich</b><span class="yrs">2018 – 2022</span><br>M.Sc. in Electrical Engineering and Information Technology</p>
+<div class="edu-row"><div class="edu-logo"><img class="ink" src="images/lmu-seal.png" width="64" height="65" alt="Seal of LMU Munich"></div>
+<p><b>LMU Munich</b><span class="yrs">2023 – present</span><br>Ph.D. in Computer Science<br>Supervisor: <a href="https://www.ifi.lmu.de/dbs/en/persons/contact-page/matthias-schubert-277eb480.html">Prof. Matthias Schubert</a></p></div>
+<div class="edu-row"><div class="edu-logo"><img src="images/tum-logo.png" width="86" height="45" alt="Logo of the Technical University of Munich"></div>
+<p><b>Technical University of Munich</b><span class="yrs">2018 – 2022</span><br>M.Sc. in Electrical Engineering and Information Technology</p></div>
 </div>
 
 <h2>Reviewing</h2>
